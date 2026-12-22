@@ -46,7 +46,15 @@ services:
         condition: service_healthy
     init: true
     ports:
-      - "127.0.0.1:${DEPOT_PORT:-19096}:80"
+      - target: 80
+        published: "${DEPOT_PORT:-19096}"
+        host_ip: "127.0.0.1"
+      - target: 80
+        published: "${DEPOT_PORT:-19096}"
+        host_ip: "${DEPOT_TAILSCALE_IPV4_ADDR:?Set DEPOT_TAILSCALE_IPV4_ADDR in .env}"
+      - target: 80
+        published: "${DEPOT_PORT:-19096}"
+        host_ip: "${DEPOT_TAILSCALE_ADDR:?Set DEPOT_TAILSCALE_ADDR in .env}"
     healthcheck:
       test: ["CMD", "wget", "--spider", "--quiet", "http://127.0.0.1/"]
       interval: 5s
