@@ -28,7 +28,7 @@ const ToggleSwitch: FC<ToggleSwitchProps> = ({
     <span className="text-sm font-medium text-foreground">{label}</span>
     <span
       className={cx(
-        'relative inline-flex flex-shrink-0 rounded-full border-2 border-transparent bg-surface-soft transition-colors duration-200 ease-in-out has-[:checked]:bg-accent-600 dark:has-[:checked]:bg-accent-500 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-600 dark:has-[:focus-visible]:outline-accent-500',
+        'ui-switch relative inline-flex flex-shrink-0 rounded-full border-2 border-transparent bg-surface-soft transition-colors duration-200 ease-in-out has-[:checked]:bg-accent-600 dark:has-[:checked]:bg-accent-500 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-600 dark:has-[:focus-visible]:outline-accent-500',
         sizeClasses[size].track
       )}
     >

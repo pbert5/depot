@@ -1,12 +1,13 @@
 import type { FC, ReactNode } from 'react';
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { depot } from '@depot/core';
 import { offlineStorage } from '@/data/offline-storage';
 import { DEFAULT_SETTINGS, mergeSettingsWithDefaults } from '@/constants/settings';
-import { applyTheme } from '@/utils/theme';
+import { applyAppearance, applyTheme } from '@/utils/theme';
 
 export interface SettingsContextType {
   settings: depot.Settings;
+  saveFailed: boolean;
   updateSettings: (settings: depot.Settings) => Promise<void>;
 }
 
@@ -18,17 +19,23 @@ interface SettingsProviderProps {
 
 export const SettingsProvider: FC<SettingsProviderProps> = ({ children }) => {
   const [settings, setSettings] = useState<depot.Settings>(DEFAULT_SETTINGS);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const changed = useRef(false);
 
   useEffect(() => {
     offlineStorage
       .getSettings()
       .then((stored) => {
-        if (stored) {
+        if (stored && !changed.current) {
           setSettings(mergeSettingsWithDefaults(stored));
         }
       })
       .catch((error) => console.warn('Failed to load settings from IndexedDB:', error));
   }, []);
+
+  useEffect(() => {
+    applyAppearance(settings.appearance ?? DEFAULT_SETTINGS.appearance);
+  }, [settings.appearance]);
 
   // Lets CSS hide fluff baked into rich-text HTML (e.g. `.ShowFluff` sub-ability legends).
   useEffect(() => {
@@ -50,16 +57,20 @@ export const SettingsProvider: FC<SettingsProviderProps> = ({ children }) => {
 
   const updateSettings = useCallback(async (next: depot.Settings) => {
     const merged = mergeSettingsWithDefaults(next);
+    changed.current = true;
+    // Apply immediately while IndexedDB commits the change (including slider input).
+    setSettings(merged);
+    setSaveFailed(false);
     try {
       await offlineStorage.setSettings(merged);
     } catch (error) {
+      setSaveFailed(true);
       console.error('Failed to save settings to IndexedDB:', error);
     }
-    setSettings(merged);
   }, []);
 
   return (
-    <SettingsContext.Provider value={{ settings, updateSettings }}>
+    <SettingsContext.Provider value={{ settings, updateSettings, saveFailed }}>
       {children}
     </SettingsContext.Provider>
   );

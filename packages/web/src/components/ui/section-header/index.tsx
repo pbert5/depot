@@ -19,11 +19,11 @@ const SectionHeader: FC<SectionHeaderProps> = ({
   viewAllTestId
 }) => (
   <div className="flex items-center gap-2">
-    <h2 className="type-section shrink-0">
+    <h2 className="type-section min-w-0">
       <span aria-hidden="true">// </span>
       {title}
     </h2>
-    <div className="h-px flex-1 bg-border-subtle" />
+    <div className="section-divider h-px flex-1 bg-border-subtle" />
     {count !== undefined && count !== null ? (
       <span className="type-label" data-testid="section-count">
         {count}

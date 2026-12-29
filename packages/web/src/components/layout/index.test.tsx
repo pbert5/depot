@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { Pencil } from 'lucide-react';
 
 import { TestWrapper } from '@/test/test-utils';
@@ -18,6 +18,24 @@ vi.mock('@/components/layout/install-banner', () => ({
 describe('AppLayout', () => {
   beforeEach(() => {
     media.desktop = false;
+    localStorage.removeItem('depot-studio-dismissed');
+  });
+
+  it('docks the studio on wide Home screens and remembers dismissal', () => {
+    media.desktop = true;
+    const home = (
+      <TestWrapper>
+        <AppLayout title="Home">Home</AppLayout>
+      </TestWrapper>
+    );
+    const { unmount } = render(home);
+    expect(screen.getByRole('complementary', { name: 'Theme studio' })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Close theme studio' }));
+    unmount();
+    render(home);
+    expect(screen.queryByTestId('theme-studio')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Theme studio' }));
+    expect(screen.getByTestId('theme-studio')).toBeVisible();
   });
 
   it('does not render a crumbs bar on Home', () => {
@@ -287,7 +305,10 @@ describe('AppLayout', () => {
   it('replaces mobile navigation with the route-defined drill-in back link', () => {
     render(
       <TestWrapper initialEntries={['/faction/space-marines/datasheet/intercessor']}>
-        <AppLayout title="Datasheet" back={{ to: '/faction/space-marines', label: 'Space Marines' }}>
+        <AppLayout
+          title="Datasheet"
+          back={{ to: '/faction/space-marines', label: 'Space Marines' }}
+        >
           <p>datasheet</p>
         </AppLayout>
       </TestWrapper>

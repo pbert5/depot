@@ -47,7 +47,7 @@ const SelectionSummary: FC<SelectionSummaryProps> = ({
       {/* Stays mounted while the dialog is open so the native <dialog> can restore focus to it on close. */}
       <button
         type="button"
-        className="fixed bottom-0 left-0 right-0 z-40 flex cursor-pointer items-center justify-between gap-3 rounded-t-lg border-t border-accent-600 bg-accent-600 px-4 py-4 text-accent-ink shadow-e3 transition hover:bg-accent-700 focus-ring-primary dark:border-accent-500 dark:bg-accent-500 dark:hover:bg-accent-400 md:bottom-6 md:left-auto md:right-6 md:w-auto md:gap-2 md:rounded-sm md:border md:px-5 md:py-3 md:text-sm md:shadow-e3"
+        className="selection-trigger fixed bottom-0 left-0 right-0 z-40 flex cursor-pointer items-center justify-between gap-3 rounded-t-lg border-t border-accent-600 bg-accent-600 px-4 py-4 text-accent-ink shadow-e3 transition hover:bg-accent-700 focus-ring-primary dark:border-accent-500 dark:bg-accent-500 dark:hover:bg-accent-400 md:bottom-6 md:left-auto md:right-6 md:w-auto md:gap-2 md:rounded-sm md:border md:px-5 md:py-3 md:text-sm md:shadow-e3"
         onClick={() => onOpenChange(true)}
       >
         <span className="flex flex-col text-left md:flex-row md:items-center md:gap-2">

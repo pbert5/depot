@@ -2,6 +2,8 @@
 
 A Warhammer 40,000 companion app powered by [Wahapedia](https://wahapedia.ru) data. Build army lists, browse datasheets, and plan your crusades with offline-capable tools.
 
+Open **Customize** on Home to [try Material 3, adjust individual components and save your own presets](docs/theme-studio.md).
+
 *"Knowledge is power, guard it well."*
 
 ---

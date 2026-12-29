@@ -18,7 +18,7 @@ export const TAG_VARIANT_CLASSES: Record<NonNullable<TagProps['variant']>, strin
 
 const Tag: FC<TagProps> = ({ variant = 'default', size = 'md', className, children, ...props }) => {
   const baseClasses =
-    'inline-flex items-center font-medium rounded-xs border transition-colors duration-200';
+    'ui-tag inline-flex items-center font-medium rounded-xs border transition-colors duration-200';
 
   const sizeClasses = {
     sm: 'px-2 py-0.5 text-xs',

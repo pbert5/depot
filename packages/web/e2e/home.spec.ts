@@ -7,7 +7,7 @@ test.describe('Home', () => {
   test('shows the hero when no local data', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.getByTestId('home-hero')).toContainText('depot has a new look');
+    await expect(page.getByTestId('home-hero')).toContainText('Welcome to depot');
     await expect(page.getByTestId('bookmarks-section')).toHaveCount(0);
     await expect(page.getByTestId('rosters-section')).toHaveCount(0);
     await expect(page.getByTestId('collections-section')).toHaveCount(0);

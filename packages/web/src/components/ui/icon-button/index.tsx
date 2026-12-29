@@ -22,10 +22,10 @@ const IconButton: FC<IconButtonProps> = ({
   ...props
 }) => {
   const baseClasses =
-    'inline-flex items-center justify-center rounded-sm border transition-colors duration-75 cursor-pointer active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed focus-ring-primary';
+    'inline-flex items-center justify-center rounded-full border transition-colors duration-75 cursor-pointer active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed focus-ring-primary';
 
   const variantClasses = {
-    default: 'bg-surface-muted hover:bg-surface-soft text-body border-border-strong',
+    default: 'ui-icon-button text-body border-transparent',
     ghost: 'bg-transparent hover:bg-surface-soft text-muted border-transparent'
   };
 

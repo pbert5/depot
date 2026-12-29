@@ -1,60 +1,31 @@
 @import 'tailwindcss';
+@import './material.css';
+@import './shell.css';
+@import './theme-studio.css';
 
 /* Theme is driven by a `.dark` class on <html>, set from the user setting
    (system default) in contexts/settings. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------------------------------------------------------------------------
-   Palette + static scales — direction "Cogitator", accent "signal ember".
-   --------------------------------------------------------------------------- */
+/* The accent ramp and all semantic roles share the user's seed color. */
 @theme {
-  --font-sans:
-    'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  /* Accent is depot's original orange — Tailwind's `orange` ramp, which
-     `--color-primary-*` aliased before the Cogitator port. Aliased rather than
-     re-typed as hex so the two can never drift. */
-  --color-accent-50: var(--color-orange-50);
-  --color-accent-100: var(--color-orange-100);
-  --color-accent-200: var(--color-orange-200);
-  --color-accent-300: var(--color-orange-300);
-  --color-accent-400: var(--color-orange-400);
-  --color-accent-500: var(--color-orange-500);
-  --color-accent-600: var(--color-orange-600);
-  --color-accent-700: var(--color-orange-700);
-  --color-accent-800: var(--color-orange-800);
-  --color-accent-900: var(--color-orange-900);
-  /* text/icon colour that sits on a solid accent fill — 7.4:1 on accent-500 */
-  --color-accent-ink: #1a0e02;
+  --font-sans: 'Roboto Variable', system-ui, sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --color-accent-50: var(--surface-accent);
+  --color-accent-100: var(--surface-accent);
+  --color-accent-200: var(--surface-accent);
+  --color-accent-300: var(--primary-light);
+  --color-accent-400: color-mix(in oklab, var(--primary-light), white 12%);
+  --color-accent-500: var(--primary);
+  --color-accent-600: var(--primary);
+  --color-accent-700: color-mix(in oklab, var(--primary), black 12%);
+  --color-accent-800: var(--primary-dark);
+  --color-accent-900: var(--primary-dark);
+  --color-accent-ink: var(--on-primary);
 }
 
-/* ---------------------------------------------------------------------------
-   Semantic tokens — every one has a light and a dark value.
-   --------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
-
-  --surface-base: #f6f8fa;
-  --surface-card: #ffffff;
-  --surface-muted: #eef1f5;
-  --surface-soft: #e4e9ef;
-  --surface-accent: var(--color-accent-50);
-  --surface-elevated: #ffffff;
-  --surface-overlay: rgb(15 23 32 / 0.45);
-
-  --fg: #10161d;
-  --fg-body: #2e3a46;
-  --fg-muted: #5a6773;
-  --fg-subtle: #7a8794;
-  --fg-hint: #99a4b0;
-  --fg-accent: var(--color-accent-700);
-
-  --line-subtle: #dde3ea;
-  --line-strong: #c3ccd6;
-  --line-accent: var(--color-accent-600);
-
   --success-fg: #116b33;
   --success-surface: #e9f7ee;
   --success-line: #b5e0c4;
@@ -75,25 +46,6 @@
 
 .dark {
   color-scheme: dark;
-
-  --surface-base: #111827;
-  --surface-card: #1f2937;
-  --surface-muted: #161c27;
-  --surface-soft: #243044;
-  --surface-accent: color-mix(in oklab, var(--color-accent-500) 16%, #111827);
-  --surface-elevated: #273244;
-  --surface-overlay: rgb(15 20 28 / 0.52);
-
-  --fg: #eef2f6;
-  --fg-body: #c3cbd5;
-  --fg-muted: #9aa3b0;
-  --fg-subtle: #6d7785;
-  --fg-hint: #56606c;
-  --fg-accent: var(--color-accent-300);
-
-  --line-subtle: #374151;
-  --line-strong: #4b5563;
-  --line-accent: var(--color-accent-500);
 
   --success-fg: #6fd388;
   --success-surface: #10231a;
@@ -173,7 +125,7 @@ body {
    body = text-sm text-body. Those need no utility.
    --------------------------------------------------------------------------- */
 @utility type-section {
-  @apply font-mono text-[11px] leading-[11px] font-bold tracking-widest uppercase text-accent;
+  @apply text-lg leading-tight font-medium text-foreground;
 }
 
 @utility type-stat {
@@ -198,7 +150,8 @@ body {
 }
 
 @utility surface-card {
-  @apply bg-surface-card border border-border-subtle rounded-sm;
+  @apply bg-surface-card border border-border-subtle;
+  border-radius: var(--corner);
 }
 
 @utility sidebar-item {

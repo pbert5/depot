@@ -21,22 +21,6 @@ interface TableRow {
   keywords: string[];
 }
 
-/**
- * Fixed mono columns so the numbers align down the table and never wrap at
- * 375px — only the weapon name is allowed to reflow. The narrow widths are the
- * token sheet's weapon-grid spec; past `sm` there is room to spare, so the stats
- * take it rather than leaving the name column to swallow the whole viewport.
- * `D` is the widest in practice — damage runs to `D6+1`.
- */
-const STAT_COLUMNS = [
-  'w-9 sm:w-20',
-  'w-6 sm:w-14',
-  'w-[26px] sm:w-16',
-  'w-[22px] sm:w-14',
-  'w-[26px] sm:w-14',
-  'w-9 sm:w-20'
-];
-
 const buildProfileLabel = (weapon: depot.Wargear, profile: depot.WargearProfile): string => {
   if (weapon.profiles.length === 1) {
     return weapon.name;
@@ -87,61 +71,63 @@ const WargearTable: React.FC<WargearTableProps> = ({ wargear, title, type }) => 
   const headers = ['Range', 'A', skillLabel, 'S', 'AP', 'D'];
 
   return (
-    <table className="w-full table-fixed border-collapse">
-      <colgroup>
-        <col />
-        {STAT_COLUMNS.map((width, index) => (
-          <col key={`col-${index}`} className={width} />
-        ))}
-      </colgroup>
-      <thead>
-        <tr className="border-b border-border-subtle">
-          <th className="type-section py-1 pr-2 text-left">{title}</th>
+    <div className="wargear-viewport">
+      <table className="war-table w-full table-fixed border-collapse">
+        <colgroup>
+          <col />
           {headers.map((header) => (
-            <th
-              key={header}
-              className="py-1 text-center font-mono text-[9px] leading-none font-bold uppercase text-subtle"
-            >
-              {header}
-            </th>
+            <col key={header} />
           ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr key={row.key} className="border-b border-border-subtle align-top">
-            <td className="py-1.5 pr-2">
-              <div className="text-xs font-bold capitalize text-foreground">{row.name}</div>
-              {row.keywords.length > 0 ? (
-                <div className="mt-1 flex flex-wrap gap-0.5">
-                  {row.keywords.map((keyword, keywordIndex) => (
-                    <span
-                      key={`${row.key}-kw-${keywordIndex}`}
-                      className="tag-keyword border-border-accent bg-surface-accent text-accent"
-                    >
-                      {keyword}
-                    </span>
-                  ))}
-                </div>
-              ) : null}
-            </td>
-            {[row.range, row.attacks, row.skill, row.strength, row.ap, row.damage].map(
-              (value, index) => (
-                <td
-                  key={`${row.key}-stat-${index}`}
-                  className={cx(
-                    'py-1.5 text-center font-mono text-xs font-bold tabular-nums',
-                    'whitespace-nowrap text-foreground'
-                  )}
-                >
-                  {value}
-                </td>
-              )
-            )}
+        </colgroup>
+        <thead>
+          <tr className="border-b border-border-subtle">
+            <th className="type-section py-1 pr-2 text-left">{title}</th>
+            {headers.map((header) => (
+              <th
+                key={header}
+                className="py-1 text-center font-mono text-[9px] leading-none font-bold uppercase text-subtle"
+              >
+                {header}
+              </th>
+            ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.key} className="border-b border-border-subtle align-top">
+              <td className="py-1.5 pr-2">
+                <div className="text-xs font-bold capitalize text-foreground">{row.name}</div>
+                {row.keywords.length > 0 ? (
+                  <div className="mt-1 flex flex-wrap gap-0.5">
+                    {row.keywords.map((keyword, keywordIndex) => (
+                      <span
+                        key={`${row.key}-kw-${keywordIndex}`}
+                        className="tag-keyword border-border-accent bg-surface-accent text-accent"
+                      >
+                        {keyword}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+              </td>
+              {[row.range, row.attacks, row.skill, row.strength, row.ap, row.damage].map(
+                (value, index) => (
+                  <td
+                    key={`${row.key}-stat-${index}`}
+                    className={cx(
+                      'py-1.5 text-center font-mono text-xs font-bold tabular-nums',
+                      'whitespace-nowrap text-foreground'
+                    )}
+                  >
+                    {value}
+                  </td>
+                )
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 };
 

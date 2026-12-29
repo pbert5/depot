@@ -40,7 +40,7 @@ const Tabs: FC<TabsProps> = ({
   return (
     <div className={cx('w-full flex flex-col gap-4', className)} {...props}>
       <div className="border-b border-border-subtle">
-        <nav className="flex gap-4 overflow-x-auto" aria-label="Tabs">
+        <nav className="ui-tabs flex gap-4 overflow-x-auto" aria-label="Tabs">
           {validTabs.map((tab, index) => (
             <button
               key={`tab-${index}`}

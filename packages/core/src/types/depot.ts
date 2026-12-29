@@ -201,6 +201,35 @@ export interface Index {
 
 export type Theme = 'system' | 'light' | 'dark';
 
+export interface Appearance {
+  accent: string;
+  tint: number;
+  radius: number;
+  density: 'compact' | 'standard' | 'roomy';
+  font: 'roboto' | 'readable' | 'system';
+  scale: number;
+  navigation: 'tonal' | 'filled' | 'rail';
+  cards: 'outlined' | 'filled' | 'elevated';
+  buttons: 'filled' | 'tonal' | 'outlined';
+  buttonShape: 'pill' | 'rounded' | 'square';
+  icons: 'plain' | 'tonal' | 'outlined';
+  fields: 'outlined' | 'filled' | 'pill';
+  chips: 'rounded' | 'pill' | 'square';
+  tabs: 'underline' | 'tonal' | 'outlined';
+  switches: 'standard' | 'check' | 'square';
+  stats: 'tonal' | 'outlined' | 'stripe';
+  tables: 'lined' | 'striped' | 'tonal';
+  shortcuts: 'varied' | 'accent' | 'plain';
+  headings: 'title' | 'label' | 'mono';
+  banner: 'sentinel' | 'classic' | 'solid';
+}
+
+export interface ThemePreset {
+  name: string;
+  theme: Theme;
+  appearance: Appearance;
+}
+
 export interface Settings {
   showForgeWorld?: boolean;
   showLegends?: boolean;
@@ -209,6 +238,8 @@ export interface Settings {
   includeWargearOnExport?: boolean;
   useNativeShare?: boolean;
   theme?: Theme;
+  appearance?: Appearance;
+  savedThemes?: ThemePreset[];
 }
 
 export interface Detachment {

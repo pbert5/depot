@@ -91,7 +91,15 @@ describe('Home', () => {
       </TestWrapper>
     );
 
-    expect(screen.getByTestId('home-hero')).toHaveTextContent('depot has a new look');
+    expect(screen.getByTestId('home-hero')).toHaveTextContent('Welcome to depot');
+    expect(screen.getByTestId('browse-rules')).toHaveAttribute('href', '/factions');
+    expect(screen.getByRole('button', { name: 'Customize' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Rosters/ })).toHaveAttribute('href', '/rosters');
+    expect(screen.getByRole('link', { name: /^Collections/ })).toHaveAttribute(
+      'href',
+      '/collections'
+    );
+    expect(screen.getByTestId('empty-bookmarks')).toBeInTheDocument();
     expect(screen.queryByTestId('bookmarks-section')).not.toBeInTheDocument();
     expect(screen.queryByTestId('rosters-section')).not.toBeInTheDocument();
     expect(screen.queryByTestId('collections-section')).not.toBeInTheDocument();

@@ -23,19 +23,21 @@ export default defineConfig(({ mode }) => {
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: { globPatterns: ['**/*.{js,css,html,woff2}'] },
       includeAssets: [
         'favicon.ico',
         'apple-touch-icon-180x180.png',
         'mask-icon.svg',
-        'images/depot-hero.jpg'
+        'images/depot-hero.jpg',
+        'images/depot-sentinel.webp'
       ],
       manifest: {
         name: 'depot',
         short_name: 'depot',
         description:
           'depot is a free and open-source Warhammer: 40,000 companion app powered by Wahapedia!',
-        theme_color: '#ff6900',
-        background_color: '#ff6900',
+        theme_color: '#7154b5',
+        background_color: '#faf8ff',
         display: 'standalone',
         scope: './',
         start_url: './',

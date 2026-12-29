@@ -1,9 +1,23 @@
 import type { ReactNode } from 'react';
 import { Link, NavLink } from '@/lib/navigation';
 import { useLocation } from 'react-router-dom';
-import { ArrowLeft, ChevronRight, Home, BookOpen, Settings, Swords, WifiOff } from 'lucide-react';
+import {
+  ArrowLeft,
+  ChevronRight,
+  Home,
+  BookOpen,
+  Settings,
+  Swords,
+  WifiOff,
+  Palette,
+  Info,
+  ShieldCheck
+} from 'lucide-react';
 
-import Logo from '@/components/logo';
+import { Brand } from '@/components/logo/brand';
+import ThemeStudio from '@/components/theme-studio';
+import { useThemeStudio } from '@/components/theme-studio/context';
+import Drawer from '@/components/ui/drawer';
 import AppVersion from '@/components/shared/app-version';
 import DataVersion from '@/components/shared/data-version';
 import ActionGroup from '@/components/ui/action-group';
@@ -44,15 +58,6 @@ const NAV_ITEMS: {
   },
   { to: '/settings', icon: Settings, label: 'Settings' }
 ];
-
-const Brand = () => (
-  <Link to="/" className="flex items-center gap-2 min-w-0">
-    <span className="grid place-items-center size-6 rounded-xs bg-accent-600 dark:bg-accent-500 text-white">
-      <Logo />
-    </span>
-    <span className="text-base font-bold text-foreground">depot</span>
-  </Link>
-);
 
 interface Props {
   children: ReactNode;
@@ -149,6 +154,9 @@ const AppLayout = ({ children, title, back, heading, actions, footer, crumbs, to
   const online = useOnlineStatus();
   const { pathname } = useLocation();
   const isDesktop = useMediaQuery('(min-width: 1024px)');
+  const canDock = useMediaQuery('(min-width: 1180px)');
+  const studio = useThemeStudio();
+  const showStudio = studio.open ?? (canDock && pathname === '/');
 
   useDocumentTitle(title);
   useDataVersionToast(dataVersion);
@@ -160,13 +168,14 @@ const AppLayout = ({ children, title, back, heading, actions, footer, crumbs, to
   const showMobileRootRow = !back && !isDesktop && Boolean(heading || toolbar);
 
   return (
-    <div className="fixed inset-0 flex overflow-hidden bg-surface-base">
+    <div
+      className="app-shell fixed inset-0 flex overflow-hidden bg-surface-base"
+      data-docked={canDock && showStudio}
+    >
       {/* Desktop nav rail */}
-      <aside className="hidden lg:flex w-[220px] flex-none flex-col gap-0.5 border-r border-border-subtle bg-surface-muted px-2 py-4">
-        <div className="px-2.5 pb-3.5">
-          <Brand />
-        </div>
-        <nav aria-label="Primary" className="flex flex-col gap-0.5">
+      <aside className="app-sidebar hidden lg:flex flex-none flex-col">
+        <Brand />
+        <nav aria-label="Primary" className="flex flex-col gap-1">
           {NAV_ITEMS.map(({ to, icon: Icon, label, end, match }) => (
             <NavLink
               key={to}
@@ -174,28 +183,38 @@ const AppLayout = ({ children, title, back, heading, actions, footer, crumbs, to
               end={end}
               className={({ isActive }) =>
                 cx(
-                  'flex items-center gap-2.5 h-10 px-2.5 text-[13px] font-bold border-l-2 transition-colors',
+                  'app-nav-item focus-ring-primary transition-colors',
                   (match ? match(pathname) : isActive)
                     ? 'border-border-accent bg-surface-accent text-accent'
                     : 'border-transparent text-muted hover:text-foreground'
                 )
               }
             >
-              <Icon size={14} />
+              <Icon size={21} />
               {label}
             </NavLink>
           ))}
         </nav>
 
-        <div className="mt-auto flex flex-col gap-1 px-2.5 pt-4">
-          <Link to="/about" className="link-subtle text-xs">
-            About
+        <div className="mt-auto flex flex-col gap-1">
+          <button
+            type="button"
+            className="app-nav-item studio-trigger focus-ring-primary"
+            aria-expanded={showStudio}
+            onClick={() => studio.setOpen(!showStudio)}
+          >
+            <Palette size={21} /> Theme studio
+          </button>
+          <Link to="/about" className="app-nav-item focus-ring-primary">
+            <Info size={20} /> About
           </Link>
-          <Link to="/privacy" className="link-subtle text-xs">
-            Privacy
+          <Link to="/privacy" className="app-nav-item focus-ring-primary">
+            <ShieldCheck size={20} /> Privacy
           </Link>
-          <AppVersion className="pt-1" />
-          <DataVersion />
+          <div className="app-versions">
+            <AppVersion />
+            <DataVersion />
+          </div>
         </div>
       </aside>
 
@@ -260,7 +279,7 @@ const AppLayout = ({ children, title, back, heading, actions, footer, crumbs, to
         )}
 
         <main id="app-content" className="min-h-0 flex-1 overflow-y-auto">
-          <div className="mx-auto w-full max-w-[960px] px-4 py-4">
+          <div className="page-content mx-auto w-full max-w-[1080px] px-4 py-4">
             {showMobileRootRow && (
               <div
                 className={cx(
@@ -285,7 +304,7 @@ const AppLayout = ({ children, title, back, heading, actions, footer, crumbs, to
         {!back && (
           <nav
             aria-label="Primary"
-            className="flex flex-none border-t border-border-subtle bg-surface-muted pt-1.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:hidden"
+            className="app-bottom-nav flex flex-none border-t border-border-subtle bg-surface-muted pt-1.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:hidden"
           >
             {NAV_ITEMS.map(({ to, icon: Icon, label, end, match }) => (
               <NavLink
@@ -294,18 +313,31 @@ const AppLayout = ({ children, title, back, heading, actions, footer, crumbs, to
                 end={end}
                 className={({ isActive }) =>
                   cx(
-                    'flex flex-1 flex-col items-center justify-center gap-0.5 min-h-11 font-mono text-[9px] font-medium uppercase tracking-wide',
+                    'flex flex-1 flex-col items-center justify-center gap-1 min-h-11 text-xs font-medium focus-ring-primary',
                     (match ? match(pathname) : isActive) ? 'text-accent' : 'text-subtle'
                   )
                 }
               >
-                <Icon size={18} />
+                <span>
+                  <Icon size={21} />
+                </span>
                 {label}
               </NavLink>
             ))}
           </nav>
         )}
       </div>
+      {canDock ? (
+        showStudio && (
+          <aside className="studio-dock" aria-label="Theme studio">
+            <ThemeStudio />
+          </aside>
+        )
+      ) : (
+        <Drawer isOpen={showStudio} onClose={() => studio.setOpen(false)} aria-label="Theme studio">
+          <ThemeStudio />
+        </Drawer>
+      )}
     </div>
   );
 };

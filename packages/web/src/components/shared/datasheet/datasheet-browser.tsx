@@ -25,6 +25,7 @@ import {
   sortDatasheetsBySupplementPreference
 } from '@depot/core/utils/datasheets';
 import type { depot } from '@depot/core';
+import Button from '@/components/ui/button';
 import { getEffectiveKeywords } from '../../../../../core/src/utils/effective-keywords.js';
 import { getMinimumNumericPoints } from '@depot/core/utils/model-costs';
 import { searchItems } from '@depot/core/utils/search';
@@ -349,7 +350,7 @@ export const DatasheetBrowser = <T extends DatasheetListItem>({
               {CATALOGUE_SORTS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
             </select>
           </label>
-          <button type="button" className="min-h-11 rounded-sm bg-accent px-3 font-medium text-white focus-ring-primary" onClick={() => setMobileControlsOpen(false)}>Show results</button>
+          <Button type="button" onClick={() => setMobileControlsOpen(false)}>Show results</Button>
         </div>
       </Sheet>
     </>

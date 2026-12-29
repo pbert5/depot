@@ -59,7 +59,7 @@ export const DatasheetSupplementTabs: FC<DatasheetSupplementTabsProps> = ({
               data-testid={`supplement-tab-${tab.value}`}
               data-supplement-key={isNeutral ? undefined : tab.value}
               className={cx(
-                'flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-sm border px-4 min-h-11 text-sm font-medium transition-colors',
+                'supplement-tab flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-sm border px-4 min-h-11 text-sm font-medium transition-colors',
                 isActive ? activeClass : inactiveClass
               )}
             >

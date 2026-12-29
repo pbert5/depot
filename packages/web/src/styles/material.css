@@ -1,0 +1,293 @@
+/* Material color roles. Keep the chosen hue, and control tone independently
+   so even very pale or dark seeds work with the corresponding on-color. */
+:root {
+  --seed: #7154b5;
+  --tint: 5%;
+  --corner: 20px;
+  --radius-sm: calc(var(--corner) * 0.6);
+  --radius-xs: calc(var(--corner) * 0.35);
+  --radius-lg: calc(var(--corner) * 1.25);
+  --button-radius: 999px;
+  --section-gap: 28px;
+  --item-gap: 14px;
+  --card-inset: 20px;
+
+  --primary-dark: oklch(from var(--seed) 0.48 min(c, 0.16) h);
+  --primary-light: oklch(from var(--seed) 0.82 min(c, 0.11) h);
+  --primary: var(--primary-dark);
+  --on-primary: white;
+  --surface-base: color-mix(in srgb, var(--seed) calc(var(--tint) * 0.58), #fefcff);
+  --surface-card: #fff;
+  --surface-muted: color-mix(in srgb, var(--seed) var(--tint), #f9f8fc);
+  --surface-soft: color-mix(in srgb, var(--seed) var(--tint), #eeedf3);
+  --surface-accent: color-mix(in srgb, var(--primary-light) 48%, white);
+  --surface-elevated: #fff;
+  --surface-overlay: rgb(24 19 35 / 0.44);
+  --fg: #201e27;
+  --fg-body: #393642;
+  --fg-muted: #605d6a;
+  --fg-subtle: #696574;
+  --fg-hint: #706b79;
+  --fg-accent: var(--primary);
+  --line-subtle: color-mix(in srgb, var(--seed) var(--tint), #e5e3e9);
+  --line-strong: #96919e;
+  --line-accent: var(--primary);
+}
+
+.dark {
+  --primary: var(--primary-light);
+  --on-primary: oklch(from var(--seed) 0.23 min(c, 0.08) h);
+  --surface-base: color-mix(in srgb, var(--seed) var(--tint), #111115);
+  --surface-card: color-mix(in srgb, var(--seed) var(--tint), #1c1b20);
+  --surface-muted: color-mix(in srgb, var(--seed) var(--tint), #24232a);
+  --surface-soft: color-mix(in srgb, var(--seed) var(--tint), #323039);
+  --surface-accent: color-mix(in srgb, var(--primary-dark) 50%, #211f28);
+  --surface-elevated: color-mix(in srgb, var(--seed) var(--tint), #201f25);
+  --surface-overlay: rgb(0 0 0 / 0.58);
+  --fg: #f1eef7;
+  --fg-body: #ddd9e4;
+  --fg-muted: #bdb8c8;
+  --fg-subtle: #b1acbc;
+  --fg-hint: #a8a3b1;
+  --line-subtle: #46434e;
+  --line-strong: #8c8795;
+}
+
+:root[data-font='readable'] {
+  --font-sans: 'Atkinson Hyperlegible', Verdana, sans-serif;
+}
+:root[data-font='system'] {
+  --font-sans: system-ui, sans-serif;
+}
+:root[data-density='compact'] {
+  --section-gap: 18px;
+  --item-gap: 8px;
+  --card-inset: 14px;
+}
+:root[data-density='roomy'] {
+  --section-gap: 36px;
+  --item-gap: 20px;
+  --card-inset: 24px;
+}
+
+/* Shared surfaces and spacing. Leave the internal spacing of compound
+   controls alone so density never shrinks an interactive target. */
+.page-content > .flex.flex-col.gap-4 {
+  gap: var(--section-gap);
+}
+.page-content .grid:has(> .surface-card, > a > .surface-card) {
+  gap: var(--item-gap);
+}
+.surface-card:is(.p-3, .p-4) {
+  padding: var(--card-inset);
+}
+.surface-card.px-3,
+.surface-card.px-2\.5 {
+  padding: calc(var(--card-inset) * 0.7);
+}
+[data-cards='filled'] .surface-card {
+  background-color: var(--surface-muted);
+  border-color: transparent;
+}
+[data-cards='elevated'] .surface-card {
+  border-color: transparent;
+  box-shadow:
+    var(--elevation-1),
+    0 2px 6px rgb(29 17 55 / 0.11);
+}
+a.surface-card:hover,
+.surface-card.cursor-pointer:hover {
+  border-color: var(--primary);
+}
+:where(button, a, input, select):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+:where(button, input[type='range'], input[type='color']):enabled {
+  cursor: pointer;
+}
+
+.ui-button,
+.hero-action,
+.home-customize {
+  border-radius: var(--button-radius);
+}
+[data-button-shape='rounded'] {
+  --button-radius: 12px;
+}
+[data-button-shape='square'] {
+  --button-radius: 3px;
+}
+.primary-button {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+[data-buttons='tonal'] .primary-button {
+  background: var(--surface-accent);
+  color: var(--fg);
+}
+[data-buttons='outlined'] .primary-button {
+  background: transparent;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.ui-button:enabled:hover,
+.ui-icon-button:enabled:hover,
+.home-customize:hover {
+  box-shadow: inset 0 0 0 100px color-mix(in srgb, currentColor 9%, transparent);
+}
+[data-icons='tonal'] .ui-icon-button {
+  background: var(--surface-muted);
+}
+[data-icons='outlined'] .ui-icon-button {
+  border-color: var(--line-strong);
+}
+.input-base {
+  min-height: 44px;
+  background-color: var(--surface-card);
+  border-radius: min(var(--radius-sm), 12px);
+}
+[data-fields='pill'] .input-base {
+  border-radius: 999px;
+  padding-left: 16px;
+}
+[data-fields='filled'] .input-base {
+  background-color: var(--surface-muted);
+  border-color: transparent;
+  border-bottom-color: var(--line-strong);
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+}
+.input-base:focus {
+  border-color: var(--primary);
+}
+
+[data-chips='pill'] :is(.ui-tag, .tag-keyword, .pill-tabs button, .supplement-tab) {
+  border-radius: 999px;
+}
+[data-chips='square'] :is(.ui-tag, .tag-keyword, .pill-tabs button, .supplement-tab) {
+  border-radius: 2px;
+}
+.ui-switch:not(:has(:checked)) {
+  border-color: var(--line-strong);
+}
+.ui-switch:not(:has(:checked)) > span {
+  background: var(--fg-muted);
+  scale: 0.72;
+}
+.ui-switch:has(:checked) > span {
+  background: var(--on-primary);
+}
+[data-switches='square'] .ui-switch,
+[data-switches='square'] .ui-switch > span {
+  border-radius: 4px;
+}
+[data-switches='check'] .ui-switch:has(:checked) > span::after {
+  content: '';
+  position: absolute;
+  left: 38%;
+  top: 17%;
+  width: 28%;
+  height: 55%;
+  border: solid var(--primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.ui-tabs button {
+  min-height: 44px;
+}
+[data-tabs='tonal'] :is(.ui-tabs button[aria-current], .theme-tab[aria-selected='true']) {
+  background: var(--surface-accent);
+  color: var(--fg);
+  border-color: transparent;
+}
+[data-tabs='outlined'] :is(.ui-tabs button[aria-current], .theme-tab[aria-selected='true']) {
+  color: var(--primary);
+  background: var(--surface-card);
+  border: 1px solid var(--primary);
+}
+[data-tabs]:not([data-tabs='underline']) .ui-tabs button {
+  padding-inline: 14px;
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+}
+[data-tabs]:not([data-tabs='underline']) .ui-tabs {
+  padding-bottom: 6px;
+}
+
+[data-stats='tonal'] :is(.stat-cell, .dsCharFrame) {
+  background-color: var(--surface-accent);
+  border-color: transparent;
+}
+[data-stats='outlined'] :is(.stat-cell, .dsCharFrame) {
+  background-color: var(--surface-card);
+  border: 1px solid var(--line-strong);
+}
+.stat-cell {
+  padding-inline: 2px;
+}
+:root:not([data-headings='mono']) .type-section > span {
+  display: none;
+}
+:root:not([data-headings='mono']) .section-divider {
+  background: transparent;
+}
+[data-headings='label'] .type-section,
+[data-headings='mono'] .type-section {
+  text-transform: uppercase;
+  color: var(--primary);
+  letter-spacing: 0.09em;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+[data-headings='mono'] .type-section {
+  font-family: var(--font-mono);
+}
+
+/* A docked studio or an expanded roster can leave a table with much
+   less room than the browser viewport suggests. */
+@container page (min-width: 920px) {
+  .datasheet-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+  }
+  .datasheet-columns > :last-child {
+    position: sticky;
+    top: 1rem;
+  }
+}
+.wargear-viewport {
+  container-type: inline-size;
+  overflow-x: auto;
+}
+.wargear-viewport table {
+  min-width: 15rem;
+}
+.wargear-viewport .type-section {
+  font-size: 0.875rem;
+}
+.wargear-viewport :is(th, td):first-child {
+  overflow-wrap: anywhere;
+}
+.wargear-viewport .tag-keyword {
+  max-width: 100%;
+}
+.wargear-viewport col:nth-child(n + 2) {
+  width: clamp(1.6rem, 9cqw, 3.5rem);
+}
+.wargear-viewport :is(col:nth-child(2), col:last-child) {
+  width: clamp(2.3rem, 12cqw, 5rem);
+}
+[data-tables='striped'] .war-table tbody tr:nth-child(odd) {
+  background-color: var(--surface-soft);
+}
+[data-tables='tonal'] .war-table thead {
+  background-color: var(--surface-accent);
+}
+[data-tables='tonal'] .war-table th {
+  color: var(--fg);
+}
+[data-tabs='underline'] .theme-tab[aria-selected='true'] {
+  border-bottom-color: var(--primary);
+  border-bottom-width: 2px;
+}

@@ -43,12 +43,12 @@ const DatasheetProfile: React.FC<DatasheetProfileProps> = ({
       ) : null}
 
       {/* Desktop splits the body: wargear tables left, rules and keywords pinned right */}
-      <div className="flex flex-col gap-2 sm:gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+      <div className="datasheet-columns flex flex-col gap-2 sm:gap-4">
         <div className="flex min-w-0 flex-col gap-2 sm:gap-4">
           <DatasheetWargear datasheet={datasheet} />
         </div>
 
-        <div className="flex min-w-0 flex-col gap-2 sm:gap-4 lg:sticky lg:top-4">
+        <div className="flex min-w-0 flex-col gap-2 sm:gap-4">
           <DatasheetHero datasheet={datasheet} />
 
           <DatasheetAbilities

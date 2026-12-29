@@ -10,6 +10,7 @@ import Routes from './routes';
 import { getRouterBasePath } from './utils/paths';
 import { initPwaInstall } from './hooks/use-pwa-install';
 
+import '@fontsource-variable/roboto/wght.css';
 import './styles/main.css';
 import './sentry';
 

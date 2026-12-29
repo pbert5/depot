@@ -23,7 +23,7 @@ const CardRoot = forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cx(
-          'surface-card shadow-sm transition-shadow duration-200',
+          'surface-card transition-shadow duration-200',
           paddingClasses[padding],
           isInteractive &&
             'cursor-pointer hover:border-border-accent hover:shadow-md focus-visible:border-border-accent focus-visible:shadow-md focus-visible:outline-offset-2 focus-ring-primary',
@@ -137,7 +137,7 @@ const CardBadge = forwardRef<HTMLSpanElement, CardBadgeProps>(
     <span
       ref={ref}
       className={cx(
-        'inline-flex items-center gap-1 rounded-xs border px-2 py-1 text-xs font-medium',
+        'ui-tag inline-flex items-center gap-1 rounded-xs border px-2 py-1 text-xs font-medium',
         badgeVariantClasses[variant],
         className
       )}

@@ -26,7 +26,7 @@ const PillTabs = <T extends string>({
   testIdPrefix
 }: PillTabsProps<T>) => (
   <div
-    className="flex flex-wrap items-center gap-0.5 rounded-sm bg-surface-muted p-0.5"
+    className="pill-tabs flex flex-wrap items-center gap-0.5 rounded-sm bg-surface-muted p-0.5"
     role="tablist"
     aria-label={ariaLabel}
   >
@@ -40,6 +40,7 @@ const PillTabs = <T extends string>({
           aria-selected={isActive}
           className={cx(
             'flex items-center gap-2 rounded-sm border px-3 min-h-11 text-sm font-medium transition-colors',
+            !tab.activeClassName && 'theme-tab',
             isActive
               ? (tab.activeClassName ?? 'bg-surface-soft text-foreground border-border-strong')
               : 'border-transparent text-muted hover:text-foreground'

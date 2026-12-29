@@ -9,7 +9,9 @@ import AppVersion from '@/components/shared/app-version';
 import DataVersion from '@/components/shared/data-version';
 import SettingToggleItem from './_components/setting-toggle-item';
 import StorageUsage from './_components/storage-usage';
-import ThemePicker from './_components/theme-picker';
+import { Palette } from 'lucide-react';
+import ThemePicker from '@/components/theme-studio/theme-picker';
+import { useThemeStudio } from '@/components/theme-studio/context';
 import BackupPanel from './_components/backup-panel';
 import ProfileSelector from './_components/profile-selector';
 
@@ -23,6 +25,7 @@ import { shouldShowInstallAffordance } from '@/lib/pwa-install';
 const Settings = () => {
   const { showToast } = useToast();
   const { settings, updateSettings } = useSettingsContext();
+  const studio = useThemeStudio();
   const { offlineFactions, clearOfflineData, loading } = useFactionsContext();
   const pwa = usePwaInstall();
   const installable = shouldShowInstallAffordance({
@@ -65,15 +68,18 @@ const Settings = () => {
       <div className="flex flex-col gap-4">
         <h1 className="text-2xl font-bold text-foreground">Settings</h1>
 
-        <ProfileSelector />
-
         <section className="flex flex-col gap-2">
           <SectionHeader title="Appearance" />
           <ThemePicker
             value={settings.theme ?? 'system'}
             onChange={(theme) => handleSettingsChange('theme', theme)}
           />
+          <Button variant="secondary" onClick={() => studio.setOpen(!studio.open)}>
+            <Palette size={18} /> {studio.open ? 'Hide' : 'Open'} theme studio
+          </Button>
         </section>
+
+        <ProfileSelector />
 
         {installable && (
           <section className="flex flex-col gap-2">
