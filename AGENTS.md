@@ -80,3 +80,13 @@ disposable Chrome DevTools MCP. Do not require host Node, pnpm, Chrome,
 Chromium, or Playwright browsers. The parent owns integration; this repository
 owns this standalone topology. Use the shared role model and repair workflow
 in `docs/agent-workflows.md`.
+
+## Arbor deployments
+
+In the Warhammer submodule use `./tools/arbor-app status`, then
+`./tools/arbor-app build` or `./tools/arbor-app deploy` for depot.
+Commit changes and coordinate the parent gitlink update before release.
+The parent checks image ancestry and owns live Compose, credentials and
+storage. If blocked, preserve the running release and report the exact
+reason. Never substitute raw live Compose, sudo or a checkout reset.
+Standalone clones retain their existing development workflow.

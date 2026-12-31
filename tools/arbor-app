@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(cd "$(dirname "$0")/.." && pwd -P)
+parent=$(git -C "$here" rev-parse --show-superproject-working-tree)
+if [[ -z $parent || ! -x $parent/tools/arbor-app ]]; then
+  echo "Live deployment requires the Warhammer parent checkout. Use standalone Compose for development." >&2
+  exit 1
+fi
+exec "$parent/tools/arbor-app" "${1:-status}" depot "${@:2}"
